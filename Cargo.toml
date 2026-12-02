@@ -5,5 +5,6 @@ edition = "2024"
 
 [dependencies]
 bevy = "0.20.1"
-mio = "1.2.5"
+mio = { version =  "1.2.5", features = ["net"]  }
 quic-proto = "0.12.2"
+quinn-udp = "0.6.3"
