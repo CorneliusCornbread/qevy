@@ -3,10 +3,12 @@ use std::net::{SocketAddr, UdpSocket};
 use std::sync::Arc;
 use quinn_udp::UdpSocketState;
 
+#[derive(Clone, Debug)]
 pub(crate) struct SocketHandle {
     inner: Arc<SocketInner>
 }
 
+#[derive(Debug)]
 struct SocketInner {
     socket: UdpSocket,
     state: UdpSocketState
