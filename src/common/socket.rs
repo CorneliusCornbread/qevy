@@ -28,4 +28,8 @@ impl SocketHandle {
             inner: Arc::new(inner)
         })
     }
+
+    pub fn local_addr(&self) -> io::Result<SocketAddr> {
+        self.inner.socket.local_addr()
+    }
 }

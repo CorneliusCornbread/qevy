@@ -8,3 +8,7 @@ bevy = "0.20.1"
 mio = { version =  "1.2.5", features = ["net"]  }
 quic-proto = "0.12.2"
 quinn-udp = "0.6.3"
+bytes = "1.12.2"
+quinn-proto = "0.11.19"
+rustls = "0.23.46"
+rcgen = "0.14.12"

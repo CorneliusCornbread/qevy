@@ -1,7 +1,7 @@
-use mio::net::UdpSocket;
+use crate::common::SocketHandle;
 
 struct Driver {
-    socket: UdpSocket
+    socket: SocketHandle
 }
 
 struct Worker;

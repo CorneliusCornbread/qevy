@@ -2,6 +2,7 @@ use bevy::app::{App, Plugin};
 
 pub mod common;
 mod driver;
+mod test;
 
 pub struct QuicDriverPlugin;
 
