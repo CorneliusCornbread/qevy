@@ -1,35 +1,23 @@
-use std::io;
-use std::net::{SocketAddr, UdpSocket};
-use std::sync::Arc;
+use mio::net::UdpSocket;
 use quinn_udp::UdpSocketState;
-
-#[derive(Clone, Debug)]
-pub(crate) struct SocketHandle {
-    inner: Arc<SocketInner>
-}
+use std::io;
+use std::net::SocketAddr;
+use std::sync::Arc;
 
 #[derive(Debug)]
-struct SocketInner {
+pub(crate) struct QuicSocket {
     socket: UdpSocket,
-    state: UdpSocketState
+    state: Arc<UdpSocketState>,
 }
 
-impl SocketHandle {
-    pub fn bind(addr: SocketAddr) -> io::Result<Self> {
-        let socket = UdpSocket::bind(addr)?;
-        let state = UdpSocketState::new((&socket).into())?;
+impl QuicSocket {
+    pub fn from_std(socket: std::net::UdpSocket, state: Arc<UdpSocketState>) -> Self {
+        let socket = UdpSocket::from_std(socket);
 
-        let inner = SocketInner {
-            socket,
-            state,
-        };
-
-        Ok(Self {
-            inner: Arc::new(inner)
-        })
+        Self { socket, state }
     }
 
     pub fn local_addr(&self) -> io::Result<SocketAddr> {
-        self.inner.socket.local_addr()
+        self.socket.local_addr()
     }
 }

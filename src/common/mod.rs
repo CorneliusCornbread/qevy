@@ -1,6 +1,4 @@
-mod socket;
-
-pub(crate) use socket::SocketHandle;
+pub(crate) mod socket;
 
 pub struct QConnection;
 
