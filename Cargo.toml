@@ -5,10 +5,10 @@ edition = "2024"
 
 [dependencies]
 bevy = "0.20.1"
-mio = { version =  "1.2.5", features = ["net"]  }
-quic-proto = "0.12.2"
-quinn-udp = "0.6.3"
 bytes = "1.12.2"
+mio = { version = "1.2.5", features = ["net"] }
 quinn-proto = "0.11.19"
-rustls = "0.23.46"
+quinn-udp = "0.6.3"
 rcgen = "0.14.12"
+rustls = "0.23.46"
+tokio = { version = "1.54.2", default-features = false, features = ["sync"] }
